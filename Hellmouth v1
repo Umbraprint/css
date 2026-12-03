@@ -1,0 +1,475 @@
+/* =========================================================
+   HellMouth Theme v1
+   Base: Galactic
+   Style: Gothic / Infernal / Dark Portal
+   ========================================================= */
+
+/* =========================
+   1. ROOT COLORS
+   ========================= */
+:root {
+  --hm-bg: #09080b;
+  --hm-bg-2: #120f14;
+  --hm-panel: rgba(17, 14, 19, 0.88);
+  --hm-panel-strong: rgba(12, 10, 14, 0.94);
+  --hm-panel-soft: rgba(20, 16, 23, 0.82);
+
+  --hm-border: rgba(122, 18, 26, 0.65);
+  --hm-border-soft: rgba(255, 110, 40, 0.18);
+
+  --hm-text: #d6d0c8;
+  --hm-text-soft: #a99fa0;
+  --hm-heading: #f0dfd2;
+
+  --hm-red: #8d101d;
+  --hm-red-2: #b81824;
+  --hm-ember: #d65a1f;
+  --hm-ember-2: #ff8e31;
+  --hm-gold: #e6a14a;
+
+  --hm-link: #d8b9a1;
+  --hm-link-hover: #ff9a3d;
+
+  --hm-shadow: 0 0 0 1px rgba(110, 14, 20, 0.30), 0 10px 30px rgba(0, 0, 0, 0.45);
+  --hm-glow-soft: 0 0 12px rgba(214, 90, 31, 0.18);
+  --hm-glow-red: 0 0 16px rgba(184, 24, 36, 0.20);
+
+  --hm-radius: 10px;
+  --hm-radius-lg: 14px;
+}
+
+/* =========================
+   2. PAGE BACKGROUND
+   Replace URL with your final HellMouth artwork
+   ========================= */
+html,
+body {
+  background-color: var(--hm-bg) !important;
+  color: var(--hm-text) !important;
+}
+
+body {
+  background-image:
+    linear-gradient(to bottom, rgba(5, 4, 6, 0.68), rgba(9, 8, 11, 0.86)),
+    url("https://your-background-image-here");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Subtle atmospheric tint */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 102, 20, 0.10), transparent 18%),
+    radial-gradient(circle at 50% 32%, rgba(180, 20, 20, 0.12), transparent 28%),
+    linear-gradient(to bottom, rgba(0,0,0,0.10), rgba(0,0,0,0.28));
+}
+
+/* Optional ember shimmer overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle, rgba(255, 135, 55, 0.55) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(186, 35, 22, 0.40) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255, 180, 80, 0.28) 0 1px, transparent 2px);
+  background-size: 240px 240px, 320px 320px, 420px 420px;
+  background-position: 10% 100%, 70% 100%, 40% 100%;
+  animation: hmEmbers 22s linear infinite;
+}
+
+@keyframes hmEmbers {
+  0% {
+    transform: translateY(0);
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translateY(-40px);
+    opacity: 0.14;
+  }
+}
+
+/* Ensure site content sits above the atmosphere layers */
+.wrapper,
+main,
+#app,
+.page,
+.content,
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   3. GLOBAL TYPOGRAPHY / LINKS
+   ========================= */
+body,
+input,
+select,
+textarea,
+button {
+  color: var(--hm-text);
+}
+
+h1, h2, h3, h4, h5, h6,
+.panel__heading,
+.box__heading,
+.card__title,
+.page__title {
+  color: var(--hm-heading) !important;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: var(--hm-link) !important;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--hm-link-hover) !important;
+  text-shadow: 0 0 8px rgba(255, 145, 61, 0.25);
+}
+
+/* =========================
+   4. MAIN CONTENT PANELS
+   Keep background visible between gaps
+   ========================= */
+.panel,
+.box,
+.card,
+.block,
+.well,
+.widget,
+.tile,
+.sidebar,
+.alert,
+.section,
+.data-table-wrapper {
+  background: linear-gradient(
+    to bottom,
+    rgba(22, 18, 24, 0.92),
+    rgba(13, 11, 16, 0.90)
+  ) !important;
+  border: 1px solid var(--hm-border) !important;
+  border-radius: var(--hm-radius-lg) !important;
+  box-shadow: var(--hm-shadow) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* Headings inside panels */
+.panel__heading,
+.box__head,
+.card-header,
+.block__header,
+.widget__header {
+  background:
+    linear-gradient(to right,
+      rgba(138, 17, 28, 0.30),
+      rgba(214, 90, 31, 0.08) 45%,
+      rgba(0, 0, 0, 0) 100%) !important;
+  border-bottom: 1px solid rgba(170, 40, 25, 0.28) !important;
+  color: var(--hm-heading) !important;
+}
+
+/* =========================
+   5. NAVBAR / TOP AREA
+   ========================= */
+.navbar,
+.topbar,
+.header,
+.site-header,
+nav {
+  background:
+    linear-gradient(to bottom,
+      rgba(9, 8, 11, 0.96),
+      rgba(17, 13, 19, 0.92)) !important;
+  border-bottom: 1px solid rgba(148, 30, 30, 0.35) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.40);
+}
+
+.navbar a,
+.topbar a,
+.header a,
+nav a {
+  color: #d7ccc1 !important;
+}
+
+.navbar a:hover,
+.topbar a:hover,
+.header a:hover,
+nav a:hover {
+  color: var(--hm-link-hover) !important;
+}
+
+/* Logo / site title */
+.navbar-brand,
+.site-logo,
+.site-title {
+  color: #f0ddd2 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 8px rgba(175, 26, 26, 0.25),
+    0 0 18px rgba(214, 90, 31, 0.15);
+}
+
+/* =========================
+   6. TABLES / TORRENT LISTS
+   ========================= */
+table,
+.table {
+  background: transparent !important;
+  color: var(--hm-text) !important;
+}
+
+thead,
+.table thead {
+  background: linear-gradient(
+    to bottom,
+    rgba(74, 12, 19, 0.50),
+    rgba(28, 17, 21, 0.85)
+  ) !important;
+}
+
+thead th,
+.table thead th {
+  color: #e8d8ca !important;
+  border-bottom: 1px solid rgba(178, 42, 31, 0.40) !important;
+}
+
+tbody tr,
+.table tbody tr {
+  background: rgba(16, 13, 18, 0.72) !important;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+tbody tr:nth-child(even),
+.table tbody tr:nth-child(even) {
+  background: rgba(22, 17, 24, 0.76) !important;
+}
+
+tbody tr:hover,
+.table tbody tr:hover {
+  background:
+    linear-gradient(to right,
+      rgba(90, 12, 18, 0.38),
+      rgba(214, 90, 31, 0.08)) !important;
+  box-shadow: inset 2px 0 0 rgba(255, 138, 42, 0.70);
+}
+
+td,
+th,
+.table td,
+.table th {
+  border-color: rgba(135, 34, 29, 0.18) !important;
+}
+
+/* =========================
+   7. BUTTONS
+   ========================= */
+button,
+.btn,
+input[type="submit"],
+input[type="button"],
+a.button {
+  background:
+    linear-gradient(to bottom,
+      rgba(58, 15, 20, 0.95),
+      rgba(28, 12, 15, 0.95)) !important;
+  color: #f1dfd0 !important;
+  border: 1px solid rgba(161, 35, 23, 0.55) !important;
+  border-radius: 999px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.04),
+    0 4px 16px rgba(0,0,0,0.28);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+a.button:hover {
+  background:
+    linear-gradient(to bottom,
+      rgba(126, 22, 22, 0.98),
+      rgba(69, 15, 16, 0.98)) !important;
+  border-color: rgba(255, 138, 42, 0.60) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 138, 42, 0.18),
+    0 0 14px rgba(214, 90, 31, 0.18),
+    0 8px 20px rgba(0,0,0,0.35);
+  transform: translateY(-1px);
+}
+
+/* Accent / primary buttons */
+.btn-primary,
+.button--primary,
+button.primary {
+  background:
+    linear-gradient(to bottom,
+      rgba(156, 24, 24, 0.98),
+      rgba(88, 16, 18, 0.98)) !important;
+  border-color: rgba(255, 138, 42, 0.65) !important;
+}
+
+/* =========================
+   8. FORMS / INPUTS
+   ========================= */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea,
+.form-control {
+  background: rgba(15, 12, 17, 0.88) !important;
+  color: var(--hm-text) !important;
+  border: 1px solid rgba(107, 25, 28, 0.55) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.28);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus {
+  outline: none !important;
+  border-color: rgba(255, 138, 42, 0.60) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 138, 42, 0.14),
+    0 0 12px rgba(214, 90, 31, 0.12) !important;
+}
+
+/* =========================
+   9. BADGES / TAGS / STATUS
+   ========================= */
+.badge,
+.tag,
+.label,
+.chip {
+  background: rgba(74, 14, 20, 0.85) !important;
+  color: #f3dfd2 !important;
+  border: 1px solid rgba(199, 76, 40, 0.28) !important;
+  border-radius: 999px !important;
+}
+
+.badge--freeleech,
+.tag--freeleech {
+  background: linear-gradient(to right, rgba(130, 25, 18, 0.95), rgba(215, 92, 30, 0.92)) !important;
+  color: #fff0e4 !important;
+}
+
+/* =========================
+   10. SIDEBAR / MODULES
+   ========================= */
+.sidebar .panel,
+.sidebar .box,
+.sidebar .card {
+  background:
+    linear-gradient(to bottom,
+      rgba(18, 14, 21, 0.92),
+      rgba(11, 10, 15, 0.94)) !important;
+}
+
+/* =========================
+   11. FOOTER
+   ========================= */
+footer,
+.site-footer {
+  background:
+    linear-gradient(to top,
+      rgba(9, 8, 11, 0.97),
+      rgba(16, 13, 17, 0.92)) !important;
+  border-top: 1px solid rgba(126, 22, 22, 0.34) !important;
+  color: var(--hm-text-soft) !important;
+}
+
+/* =========================
+   12. SCROLLBAR
+   ========================= */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0c12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #5e0f17, #2b0d11);
+  border-radius: 999px;
+  border: 2px solid #0f0c12;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #a11924, #551016);
+}
+
+/* =========================
+   13. OPTIONAL "HELLMOUTH" HERO TITLE
+   Use if you add a custom banner block
+   ========================= */
+.hellmouth-title,
+.hero-title {
+  color: #f3ded0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-shadow:
+    0 0 8px rgba(176, 24, 24, 0.24),
+    0 0 18px rgba(214, 90, 31, 0.16),
+    0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================
+   14. OPTIONAL PORTAL PULSE
+   Add this class to one featured block if wanted
+   ========================= */
+.hellmouth-portal-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.hellmouth-portal-glow::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center,
+      rgba(255, 118, 34, 0.10) 0%,
+      rgba(180, 24, 24, 0.12) 16%,
+      rgba(0,0,0,0) 42%);
+  animation: hmPulse 5.5s ease-in-out infinite;
+}
+
+@keyframes hmPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.03);
+  }
+}
