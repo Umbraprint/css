@@ -1,0 +1,150 @@
+/* LST Rubber Duck - Midnight Pond
+   Dark companion to lst-rubber-duck-v11-azure.css.
+   Original artwork: Umbrarum; original stylesheet: AzureBelmont.
+   Keep the UNIT3D site style set to Light, as required by the original.
+   Host both files in the same GitHub Pages directory.
+*/
+@import url("./lst-rubber-duck-v11-azure.css");
+
+/* MIDNIGHT POND OVERRIDES */
+:root, html body {
+  color-scheme: dark;
+  --at-bg: #211b13;
+  --at-bg2: #2b241b;
+  --at-bg3: #3a3023;
+  --at-border: rgba(222, 181, 100, .23);
+  --at-accent: #efbd54;
+  --at-accent2: #ffda84;
+  --at-accent-faint: rgba(239, 189, 84, .12);
+  --at-text: #e8dcc5;
+  --at-text2: #c4b395;
+  --at-text3: #a89473;
+  --at-text-dim: #a89473;
+  --at-green: #8bc878;
+  --at-red: #ef8580;
+  --ctp-rosewater: #e9b4a0;
+  --ctp-flamingo: #e8a39b;
+  --ctp-pink: #e5a5cc;
+  --ctp-mauve: #efbd54;
+  --ctp-red: #ef8580;
+  --ctp-maroon: #e89890;
+  --ctp-peach: #f0a76e;
+  --ctp-yellow: #efbd54;
+  --ctp-green: #8bc878;
+  --ctp-teal: #80c6bb;
+  --ctp-sky: #8dc9ea;
+  --ctp-sapphire: #79b7d2;
+  --ctp-blue: #8ebfe4;
+  --ctp-lavender: #b6b9f1;
+  --ctp-text: #e8dcc5;
+  --ctp-subtext1: #d3c3a7;
+  --ctp-subtext0: #c4b395;
+  --ctp-overlay2: #b9a585;
+  --ctp-overlay1: #a89473;
+  --ctp-overlay0: #8c795d;
+  --ctp-surface2: #53432e;
+  --ctp-surface1: #443726;
+  --ctp-surface0: #3a3023;
+  --ctp-base: #211b13;
+  --ctp-mantle: #2b241b;
+  --ctp-crust: #3a3023;
+  --color-links: #8ebfe4;
+  --color-links-hover: var(--at-accent2);
+  --color-icons: var(--at-accent);
+  --color-blue: #8ebfe4;
+  --color-green: var(--at-green);
+  --color-purple: var(--at-accent);
+  --breadcrumb-fg: var(--at-text2);
+  --breadcrumb-active-fg: var(--at-text);
+  --breadcrumb-hover-fg: var(--at-accent);
+  --notification-unread: var(--at-accent);
+  --panel-head-fg: var(--at-accent);
+  --panel-fg: var(--at-text);
+  --label-fg: var(--at-text2);
+  --label-fg-active: var(--at-accent);
+  --quick-search-bg: var(--at-bg2);
+  --quick-search-result-hover-bg: var(--at-bg3);
+  --post-toolbar-bg: var(--at-bg3);
+  --post-toolbar-hover-bg: var(--ctp-surface1);
+  --post-toolbar-hover-fg: var(--at-accent);
+  --paginate-bg: var(--at-bg2);
+  --paginate-bg-hover: var(--at-bg3);
+  --paginate-fg: var(--at-text2);
+  --key-value-odd-bg: var(--at-bg2);
+  --key-value-even-bg: var(--at-bg3);
+  --data-table-tr-hover-bg: var(--at-accent-faint);
+  --secondary-nav-tab-hover-text-decoration: underline #efbd54 2px;
+  scrollbar-color: #79603c #2b241b;
+  accent-color: var(--at-accent);
+}
+/* The original body gradient, pond pseudo-elements, masks and logo stay intact. */
+html body nav.top-nav {
+  background: linear-gradient(180deg, #423320 0%, #2d2418 100%) !important;
+  border-bottom: 1px solid #81602f !important;
+  box-shadow: 0 3px 14px rgba(0,0,0,.32) !important;
+  color: var(--at-text) !important;
+}
+html body .secondary-nav, html body .footer, html body footer.footer {
+  background: var(--at-bg3) !important;
+  border-color: var(--at-border) !important;
+}
+html body section.panelV2, html body section.panel, html body section.forum-category {
+  box-shadow: 0 4px 18px rgba(0,0,0,.35) !important;
+}
+html body .quick-search, html body .quick-search__input,
+html body .quick-search__results, html body .top-nav__dropdown ul {
+  background-color: var(--at-bg2) !important;
+  color: var(--at-text) !important;
+  border-color: var(--at-border) !important;
+}
+/* Chat: preserve message markup, ranks, avatar borders, emoji and layout. */
+html body section.chatV2, html body .chatV2__layout,
+html body .panelV2.chatbox, html body article.chatbox-message,
+html body section.chatroom__users {
+  background-color: var(--at-bg2) !important;
+  color: var(--at-text) !important;
+  border-color: var(--at-border) !important;
+}
+html body .chatV2, html body .chatV2__layout, html body [class*="chatV2__"] {
+  --chatv2-bg: var(--at-bg2);
+  --chatv2-accent: var(--at-accent);
+  --chatv2-accent-fg: #211b13;
+}
+html body section.chatV2 :is(.chatV2__header, .chatV2__composer, .chatV2__toolbar, .chatV2__railHeader, .chatV2__membersHeader, .chatV2__me, .chatV2__giveaway, .chatV2__giveawayBar) {
+  background-color: var(--at-bg3) !important;
+  border-color: var(--at-border) !important;
+}
+html body section.chatV2 :is(.chatV2__rail, .chatV2__railList, .chatV2__memberList, .chatV2__members, .chatV2__messages, .chatV2__messageList, .chatV2__feed) {
+  background-color: var(--at-bg2) !important;
+  border-color: var(--at-border) !important;
+}
+html body section.chatV2 .chatV2__railButton.is-active {
+  background-color: var(--at-accent-faint) !important;
+  color: var(--at-accent2) !important;
+}
+html body article.chatbox-message:hover { background-color: var(--at-bg3) !important; }
+html body .chatV2__composer :is(textarea, input, [contenteditable="true"]) {
+  background-color: var(--at-bg) !important;
+  color: var(--at-text) !important;
+  border-color: var(--at-border) !important;
+}
+/* Known hard-coded light surfaces in the Azure stylesheet. */
+html body .torrent-card__body, html body aside.post__aside,
+html body menu.post__toolbar, html body .post__footer,
+html body aside.comment__aside, html body article.article-preview {
+  background-color: var(--at-bg3) !important;
+  border-color: var(--at-border) !important;
+}
+html body .data-table tbody tr:hover td,
+html body li.topic-listings__item:hover,
+html body .mediahub-card:hover, html body .collectible-card:hover,
+html body .playlists__playlist:hover,
+html body nav.pagination :is(.pagination__link, .pagination__next, .pagination__previous):hover {
+  background-color: var(--ctp-surface1) !important;
+}
+html body .swal2-confirm, html body .achievement-icon__level {
+  background-color: var(--at-accent) !important;
+  color: #211b13 !important;
+  -webkit-text-fill-color: #211b13 !important;
+}
+html body ::selection { background: #efbd54; color: #211b13; }
